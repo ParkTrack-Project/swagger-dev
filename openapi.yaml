@@ -7598,11 +7598,16 @@ components:
           - {}
           - type: 'null'
           title: Metadata
-        error:
+        error_code:
           anyOf:
             - type: string
             - type: 'null'
-          title: Error
+          title: Error Code
+        error_message:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Error Message
         created_by_user_id:
           anyOf:
           - type: integer
@@ -8736,9 +8741,16 @@ components:
           title: Source Ref
         metadata:
           title: Metadata
-        error:
-          default: null
-          title: Error
+        error_code:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Error Code
+        error_message:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Error Message
       type: object
       title: UpdateOccupancyRequest
     UpdatePartnerRequest:
@@ -9342,9 +9354,16 @@ components:
         metadata:
           default: null
           title: Metadata
-        error:
-          default: null
-          title: Error
+        error_code:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Error Code
+        error_message:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Error Message
       required:
       - zone_id
       - source_type
