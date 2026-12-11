@@ -7566,13 +7566,19 @@ components:
           type: integer
           title: Capacity
         occupied:
-          type: integer
+          anyOf:
+            - type: integer
+            - type: 'null'
           title: Occupied
         free_count:
-          type: integer
+          anyOf:
+            - type: number
+            - type: 'null'
           title: Free Count
         confidence:
-          type: number
+          anyOf:
+            - type: number
+            - type: 'null'
           title: Confidence
         confidence_level:
           anyOf:
@@ -7592,6 +7598,11 @@ components:
           - {}
           - type: 'null'
           title: Metadata
+        error:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Error
         created_by_user_id:
           anyOf:
           - type: integer
@@ -7613,6 +7624,7 @@ components:
       - observed_at
       - ingested_at
       - metadata
+      - error
       - created_by_user_id
       title: OccupancyObservationResponse
     OccupancySeriesPoint:
@@ -8724,6 +8736,9 @@ components:
           title: Source Ref
         metadata:
           title: Metadata
+        error:
+          default: null
+          title: Error
       type: object
       title: UpdateOccupancyRequest
     UpdatePartnerRequest:
@@ -9327,6 +9342,9 @@ components:
         metadata:
           default: null
           title: Metadata
+        error:
+          default: null
+          title: Error
       required:
       - zone_id
       - source_type
